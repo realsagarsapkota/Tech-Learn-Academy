@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %} Trainer Detail {% endblock title %}
+
+{% block content %}
+<div>
+    <h2> Trainer Records- {{ trainer.full_name }}</h2>
+    <img src="{{ trainer.image.url }}" alt="{{ trainer.first_name }}" width="200">
+    <p>Email: {{ trainer.email }}</p>
+</div>
+{% endblock content %}

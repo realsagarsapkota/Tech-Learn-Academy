@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %} Trainers List{% endblock title %}
+
+{% block content %}
+<h2>Trainers List</h2>
+<a href="{%url 'add_trainer' %}">Add Trainer</a>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Expertise</th>
+            <th>Email</th>
+            <th>Trainer Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for trainer in trainers %}
+        <tr>
+            <td>{{ trainer.id }}</td>
+            <td>{{ trainer.full_name }}</td>
+            <td>{{ trainer.expertise }}</td>
+            <td>{{ trainer.email }}</td>
+            <td>
+                {% if trainer.trainer_photo %}
+                <img src="{{ trainer.trainer_photo.url }}" alt="{{ trainer.full_name }}" width="100" height="100">
+                {% else %}
+                No image available
+                {% endif %}
+            </td>
+            <td>
+                <div>
+                    <a href="{% url 'trainer_detail' trainer.id %}"><i class="fa fa-eye"></i></a>
+                    <a href="{% url 'edit_trainer' trainer.id %}"><i class="fa fa-edit"></i></a>
+                    <a href="{% url 'delete_trainer' trainer.id %}"><i class="fa fa-trash"></i></a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock content %}

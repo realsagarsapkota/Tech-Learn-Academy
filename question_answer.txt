@@ -1,0 +1,6 @@
+Answer:
+If I were told to design this system, I would first think about the several roles and permissions for the users. 
+I will make sure that the doctor can see all patients and their medical histories. Using this I can track records, treatments and make decisions without any restrictions. 
+Similarly, I would limit the access for receptionist.  I would let them add appointments for the patients. I will also make sure that they can’t see medical history of patients.
+Furthermore, I would provide a login account to patients where they can only see their appointments and medical records. 
+Lastly, I would use logic functionality to make sure that each person can see what they are supposed to be seen.

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block title %} Delete Trainer {% endblock title %}
+
+{% block content %}
+<p>Are you sure you want to delete <strong>{{ trainer.full_name }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+    <a href="{% url 'trainers_list' %}">Cancel</a>
+</form>
+{% endblock content %}

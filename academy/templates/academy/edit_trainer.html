@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block title %} Edit Trainer {% endblock title %}
+
+{% block content %}
+<h2>Edit {{ form.instance }}</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button type="submit">Save</button>
+</form>
+<a href="{% url 'trainers_list' %}">Back</a>
+{% endblock content %}

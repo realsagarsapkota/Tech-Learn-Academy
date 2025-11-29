@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %} Course Detail {% endblock title %}
+
+{% block content %}
+<h2>Course Details</h2>
+
+{% if course.course_image %}
+<img src="{{ course.course_image.url }}" alt="{{ course.course_name }}" style="max-width:300px; height:auto;">
+{% endif %}
+
+<p><strong>Course Name:</strong> {{ course.course_name }}</p>
+<p><strong>Description:</strong> {{ course.description }}</p>
+<p><strong>Duration:</strong> {{ course.duration }} week{{ course.duration|pluralize }}</p>
+
+<p><a href="{% url 'courses_list' %}">Back to Courses</a></p>
+{% endblock content %}
